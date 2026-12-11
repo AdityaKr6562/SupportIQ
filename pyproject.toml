@@ -1,0 +1,20 @@
+[project]
+name = "supportiq"
+version = "0.1.0"
+description = "AI customer support copilot using Groq, LangChain, FastAPI and Streamlit"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "streamlit>=1.40",
+  "requests>=2.32",
+  "pydantic-settings>=2.6",
+  "langchain>=0.3",
+  "langchain-core>=0.3",
+  "langchain-groq>=0.2",
+]
+[dependency-groups]
+dev = ["pytest>=8.0", "httpx>=0.27"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
