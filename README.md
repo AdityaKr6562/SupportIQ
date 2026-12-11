@@ -1,42 +1,104 @@
 # SupportIQ — AI Customer Support Copilot
 
-Phase 1: Groq-hosted LLM via LangChain ChatGroq, FastAPI backend, Streamlit UI,
-Pydantic request validation.
+An AI-powered customer support application built using **Groq, LangChain, FastAPI, and Streamlit**.
 
-## Requirements
+SupportIQ aims to automate customer support workflows through conversational AI, retrieval-augmented generation (RAG), controlled tool execution, and AI safety mechanisms.
+
+## Current Features
+
+- Groq API integration using LangChain's `ChatGroq`.
+- FastAPI backend.
+- Streamlit conversational interface.
+- Pydantic request validation.
+- Environment-based configuration.
+- Configurable Groq model.
+
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Python 3.12 | Core development |
+| uv | Dependency management |
+| Groq API | LLM inference |
+| LangChain | LLM orchestration |
+| FastAPI | Backend API |
+| Streamlit | Frontend |
+| Pydantic | Data validation |
+
+## Architecture
+
+```text
+Streamlit Frontend
+       |
+       v
+FastAPI Backend
+       |
+       v
+LangChain
+       |
+       v
+ChatGroq
+       |
+       v
+Groq API
+       |
+       v
+LLM Response
+```
+
+## Installation
+
+### Requirements
 - Python 3.12
 - uv
-- Groq API key: https://console.groq.com/keys
+- Groq API key
 
-## Setup (Windows PowerShell)
-```powershell
+### Setup
+
+```bash
+git clone https://github.com/AdityaKr6562/SupportIQ.git
+cd SupportIQ
+
 uv sync
+```
+
+Create your environment file:
+
+```powershell
 Copy-Item .env.example .env
 ```
-Put your real `GROQ_API_KEY` in `.env`. Never commit `.env`.
 
-## Run (two terminals)
-```powershell
-uv run uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
+Add your Groq API key and model configuration to `.env`.
+
+### Run the backend
+
+```bash
+uv run uvicorn backend.main:app --reload --port 8000
 ```
-```powershell
+
+### Run the frontend
+
+```bash
 uv run streamlit run frontend/app.py
 ```
-API docs: http://127.0.0.1:8000/docs
-Streamlit: http://localhost:8501
 
-## Test
-```powershell
-uv run pytest -v
-```
+## Project Roadmap
 
-Default model: `llama-3.3-70b-versatile`. Check Groq's current model catalogue
-before changing it: https://console.groq.com/docs/models
+- [x] Phase 1: Groq integration and conversational interface
+- [ ] Phase 2: RAG pipeline and database integration
+- [ ] Phase 3: LangGraph agentic workflows and guardrails
+- [ ] Phase 4: LLM evaluation and observability
 
-## Roadmap
-1. Groq chat foundation
-2. LangChain RAG, local sentence-transformer embeddings, FAISS, database
-3. LangGraph workflows, controlled tools, guardrails
-4. Evaluation, tracing, tests and demo polish
+## Security
 
-Use synthetic data only. This prototype is not production-ready.
+- API credentials are stored in environment variables.
+- `.env` is excluded from version control.
+- Synthetic data is used during development.
+
+**Note:** SupportIQ is currently a development MVP and is not intended for production customer data.
+
+## Author
+
+Aditya Kumar
+
+[GitHub Repository](https://github.com/AdityaKr6562/SupportIQ)
